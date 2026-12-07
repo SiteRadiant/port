@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "name": "SiteRadiant",
+  "description": "Custom website development, redesign, e-commerce, and SEO engineering studio in Mumbai, India.",
+  "url": "https://www.siteradiant.co.in",
+  "resources": [
+    {
+      "name": "llms.txt",
+      "type": "llms-txt",
+      "url": "https://www.siteradiant.co.in/llms.txt"
+    },
+    {
+      "name": "Sitemap",
+      "type": "sitemap",
+      "url": "https://www.siteradiant.co.in/sitemap.xml"
+    }
+  ]
+}

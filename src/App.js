@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, lazy, Suspense } from 'react';
 // App.css import removed; styles are inlined in public/index.html for development.
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
@@ -14,39 +14,39 @@ import CTA from './components/CTA';
 import Footer from './components/Footer';
 import SEO from './components/SEO';
 import FAB from './components/FAB';
-import ServicesPage from './pages/ServicesPage';
-import About from './pages/About';
-import Privacy from './pages/Privacy';
-import Terms from './pages/Terms';
-import FAQ from './pages/FAQ';
-import NotFound from './pages/NotFound';
 import Toaster from "./components/ui/toaster";
 import { UIProvider } from './context/UIContext';
 import { RegionProvider } from './context/RegionContext';
-import CustomWebsiteDev from './pages/services/customwebsitedevelopment';
-import WebsiteRedesign from './pages/services/websiteredesign';
-import ConversionWebDesign from './pages/services/conversionfocusedwebdesign';
-import ShopifyAlternatives from './pages/services/shopifyalternatives';
-import CustomCostArticle from './pages/articles/howmuchdoesacustomwebsitecost';
-import CustomVsShopifyArticle from './pages/articles/customwebsitevsshopify';
-import RedesignArticle from './pages/articles/whentoredesignyourwebsite';
-import WhyFailsArticle from './pages/articles/whywebsitesfailtoconvert';
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const About = lazy(() => import('./pages/About'));
+const Privacy = lazy(() => import('./pages/Privacy'));
+const Terms = lazy(() => import('./pages/Terms'));
+const FAQ = lazy(() => import('./pages/FAQ'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+const CustomWebsiteDev = lazy(() => import('./pages/services/customwebsitedevelopment'));
+const WebsiteRedesign = lazy(() => import('./pages/services/websiteredesign'));
+const ConversionWebDesign = lazy(() => import('./pages/services/conversionfocusedwebdesign'));
+const ShopifyAlternatives = lazy(() => import('./pages/services/shopifyalternatives'));
+const CustomCostArticle = lazy(() => import('./pages/articles/howmuchdoesacustomwebsitecost'));
+const CustomVsShopifyArticle = lazy(() => import('./pages/articles/customwebsitevsshopify'));
+const RedesignArticle = lazy(() => import('./pages/articles/whentoredesignyourwebsite'));
+const WhyFailsArticle = lazy(() => import('./pages/articles/whywebsitesfailtoconvert'));
 
-import WebsiteDev from './pages/services/websitedevelopment';
-import LandingPageDev from './pages/services/landingpagedevelopment';
-import EcommerceDev from './pages/services/ecommercedevelopment';
-import LmsDev from './pages/services/lmsdevelopment';
-import WebAppDev from './pages/services/webappdevelopment';
-import WebsiteDesign from './pages/services/websitedesign';
-import AIAutomation from './pages/services/aiautomation';
-import WebsiteDevMumbai from './pages/services/websitedevmumbai';
-import Portfolio from './pages/Portfolio';
-import CaseStudies from './pages/CaseStudies';
-import FlyWithRanjita from './pages/cases/flywithranjita';
-import Blog from './pages/Blog';
-import WebCostArticle from './pages/articles/websitecostindia';
-import WebVsLandingArticle from './pages/articles/websitevslandingpage';
-import SeoFriendlyWebsite from './pages/articles/seofriendlywebsite';
+const WebsiteDev = lazy(() => import('./pages/services/websitedevelopment'));
+const LandingPageDev = lazy(() => import('./pages/services/landingpagedevelopment'));
+const EcommerceDev = lazy(() => import('./pages/services/ecommercedevelopment'));
+const LmsDev = lazy(() => import('./pages/services/lmsdevelopment'));
+const WebAppDev = lazy(() => import('./pages/services/webappdevelopment'));
+const WebsiteDesign = lazy(() => import('./pages/services/websitedesign'));
+const AIAutomation = lazy(() => import('./pages/services/aiautomation'));
+const WebsiteDevMumbai = lazy(() => import('./pages/services/websitedevmumbai'));
+const Portfolio = lazy(() => import('./pages/Portfolio'));
+const CaseStudies = lazy(() => import('./pages/CaseStudies'));
+const FlyWithRanjita = lazy(() => import('./pages/cases/flywithranjita'));
+const Blog = lazy(() => import('./pages/Blog'));
+const WebCostArticle = lazy(() => import('./pages/articles/websitecostindia'));
+const WebVsLandingArticle = lazy(() => import('./pages/articles/websitevslandingpage'));
+const SeoFriendlyWebsite = lazy(() => import('./pages/articles/seofriendlywebsite'));
 
 const Home = () => {
   useEffect(() => { window.scrollTo(0, 0); }, []);
@@ -137,6 +137,7 @@ function App() {
         <ScrollToTop />
         <RegionProvider>
         <UIProvider>
+          <Suspense fallback={<div className="min-h-screen bg-[#0a0a0b]" />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/contact" element={<Home />} />
@@ -177,6 +178,7 @@ function App() {
             <Route path="/faq" element={<FAQ />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
           <FAB />
         </UIProvider>
       </RegionProvider>
