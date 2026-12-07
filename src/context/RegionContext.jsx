@@ -1,5 +1,13 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
-import { REGIONS, DEFAULT_REGION, regionalPricingData } from '../lib/pricingConfig';
+import { REGIONS, DEFAULT_REGION, EUROPEAN_COUNTRY_CODES, regionalPricingData } from '../lib/pricingConfig';
+
+const resolveRegionCode = (countryCode) => {
+  if (!countryCode) return null;
+  const upper = countryCode.toUpperCase();
+  if (REGIONS[upper]) return upper;
+  if (EUROPEAN_COUNTRY_CODES.has(upper)) return 'EU';
+  return null;
+};
 
 const RegionContext = createContext(null);
 
@@ -137,8 +145,9 @@ export const RegionProvider = ({ children }) => {
         const res = await fetch('/api/geo', { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
-          if (data && data.country && REGIONS[data.country.toUpperCase()]) {
-            detectedCountry = data.country.toUpperCase();
+          const resolved = resolveRegionCode(data?.country);
+          if (resolved) {
+            detectedCountry = resolved;
           }
         }
       } catch {
@@ -153,8 +162,9 @@ export const RegionProvider = ({ children }) => {
           if (res.ok) {
             const text = await res.text();
             const match = text.match(/loc=([A-Z]{2})/);
-            if (match && match[1] && REGIONS[match[1]]) {
-              detectedCountry = match[1];
+            const resolved = resolveRegionCode(match?.[1]);
+            if (resolved) {
+              detectedCountry = resolved;
             }
           }
         } catch {
@@ -173,8 +183,9 @@ export const RegionProvider = ({ children }) => {
           const res = await fetch('https://ipwho.is/', { credentials: 'omit' });
           if (res.ok) {
             const data = await res.json();
-            if (data && data.country_code && REGIONS[data.country_code.toUpperCase()]) {
-              detectedCountry = data.country_code.toUpperCase();
+            const resolved = resolveRegionCode(data?.country_code);
+            if (resolved) {
+              detectedCountry = resolved;
             }
           }
         } catch {

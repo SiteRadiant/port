@@ -154,6 +154,7 @@ export default function About() {
                 <div className="text-xs tracking-[0.12em] uppercase text-zinc-500">Sales & Enquiries</div>
               </div>
               <a className="font-semibold text-red-300 hover:text-red-200 text-lg" href="tel:+917208999095">+91 72089 99095</a>
+              <a className="font-semibold text-red-300 hover:text-red-200 text-sm" href="mailto:sales@siteradiant.co.in">sales@siteradiant.co.in</a>
             </div>
 
             <div className="rounded-xl border border-white/10 bg-[#090b12] px-5 py-5 flex flex-col gap-1 hover:border-red-500/30 transition-colors">
@@ -181,8 +182,11 @@ export default function About() {
               </div>
               <div></div>
               <div>
-                <div className="text-zinc-500 mb-1">Support Email</div>
-                <a className="font-semibold text-red-300 hover:text-red-200" href="mailto:support@siteradiant.co.in">support@siteradiant.co.in</a>
+                <div className="text-zinc-500 mb-1">Support &amp; Sales Email</div>
+                <div className="flex flex-col gap-1">
+                  <a className="font-semibold text-red-300 hover:text-red-200" href="mailto:support@siteradiant.co.in">support@siteradiant.co.in</a>
+                  <a className="font-semibold text-red-300 hover:text-red-200" href="mailto:sales@siteradiant.co.in">sales@siteradiant.co.in</a>
+                </div>
               </div>
             </div>
           </div>

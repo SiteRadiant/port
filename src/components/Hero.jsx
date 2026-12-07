@@ -60,17 +60,6 @@ const Hero = () => {
             </div>
           </div>
           
-          <div className="price-card" onClick={() => openPricing('landing_page')}>
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-orange-500/15 border border-orange-500/25 flex items-center justify-center shrink-0">
-              <LayoutTemplate size={16} className="text-orange-300 sm:w-[18px] sm:h-[18px]" />
-            </div>
-            <div className="text-left min-w-0">
-              <div className="text-[10px] sm:text-[11px] uppercase tracking-wider text-zinc-500 truncate">Landing Page</div>
-              <div className="text-[16px] sm:text-[20px] font-bold text-white leading-tight">{formatStartingPrice('landing_page')}</div>
-              <div className="text-[10px] sm:text-[11px] text-zinc-500 truncate">starting price</div>
-            </div>
-          </div>  
-          
           <div className="price-card flex" onClick={() => openPricing('ecommerce')}>
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-green-500/15 border border-green-500/25 flex items-center justify-center shrink-0">
               <Store size={16} className="text-green-300 sm:w-[18px] sm:h-[18px]" />
@@ -105,6 +94,9 @@ const Hero = () => {
             );
           })}
         </div>
+        <p className="mt-3 text-[12px] text-zinc-500">
+          Timelines depend on scope and client content delivery.
+        </p>
 
         <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-3 justify-center items-stretch sm:items-center w-full max-w-xs sm:max-w-none mx-auto">
           <button onClick={() => openContact()} className="btn-primary hero-cta-btn justify-center w-full sm:w-auto">

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowRight, Briefcase, CheckCircle2, Globe, Star, TrendingUp, LayoutTemplate, AppWindow, Store, Headphones, GraduationCap } from 'lucide-react';
+import { ArrowRight, Briefcase, CheckCircle2, Globe, Star, TrendingUp, AppWindow, Store, Headphones, GraduationCap } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import LogoCarousel from '../components/LogoCarousel';
 import Services from '../components/Services';
@@ -71,17 +71,6 @@ export default function ServicesPage() {
                   <div className="text-[11px] text-zinc-500">starting price</div>
                 </div>
               </div>
-              
-              <div className="price-card" onClick={() => openPricing('landing_page')}>
-                <div className="w-10 h-10 rounded-lg bg-orange-500/15 border border-orange-500/25 flex items-center justify-center">
-                  <LayoutTemplate size={18} className="text-orange-300" />
-                </div>
-                <div className="text-left">
-                  <div className="text-[11px] uppercase tracking-wider text-zinc-500">Landing Page</div>
-                  <div className="text-[20px] font-bold text-white leading-tight">{formatStartingPrice('landing_page')}</div>
-                  <div className="text-[11px] text-zinc-500">starting price</div>
-                </div>
-              </div>  
               
               <div className="price-card flex" onClick={() => openPricing('ecommerce')}>
                 <div className="w-10 h-10 rounded-lg bg-green-500/15 border border-green-500/25 flex items-center justify-center">

@@ -4,7 +4,7 @@ export const config = {
   ],
 };
 
-export default function middleware(request) {
+export default async function middleware(request) {
   const url = new URL(request.url);
   const acceptHeader = request.headers.get('Accept') || '';
   
@@ -15,6 +15,17 @@ export default function middleware(request) {
       'RateLimit-Remaining': '99',
       'RateLimit-Reset': '60'
     };
+    if (url.pathname === '/api/lead' && request.method === 'POST') {
+      const zohoUrl = process.env.REACT_APP_ZOHO_FLOW_WEBHOOK_URL || 'https://flow.zoho.in/60072201666/flow/webhook/incoming?zapikey=1001.e984c88a1673efd687429b87a7a43449.58b8df5351e2d1c6e7c43aa8d7c5aeed&isdebug=false';
+      const bodyText = await request.text();
+      return fetch(zohoUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': request.headers.get('Content-Type') || 'application/x-www-form-urlencoded' },
+        body: bodyText,
+      })
+        .then((res) => new Response(JSON.stringify({ ok: res.ok }), { status: res.ok ? 200 : 502, headers }))
+        .catch(() => new Response(JSON.stringify({ ok: false }), { status: 502, headers }));
+    }
     if (url.pathname === '/api/geo' || url.pathname === '/api/country') {
       const country = request.headers.get('x-vercel-ip-country') || request.headers.get('cf-ipcountry') || 'IN';
       return new Response(JSON.stringify({ country }), {

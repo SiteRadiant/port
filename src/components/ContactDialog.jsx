@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { X, Send, CheckCircle2, Mail, Phone, User, MessageSquare, Building, Loader2, ArrowRight, ArrowLeft } from 'lucide-react';
 import { sendLeadToZohoFlow } from '../lib/zohoWebhook';
 import { useCurrency } from '../hooks/useCurrency';
+import CountrySelector from './CountrySelector';
 
 const services = ['Website Development', 'Landing Page', 'E-Commerce Solutions', 'Learning Management System', 'Startups', 'Enterprises', 'Other'];
 
@@ -50,6 +51,13 @@ const ContactDialog = ({ onClose, prefill }) => {
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
+
+  useEffect(() => {
+    setForm((p) => ({
+      ...p,
+      budget: budgets && !budgets.includes(p.budget) ? '' : p.budget,
+    }));
+  }, [currentRegion.code, budgets]);
 
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
@@ -113,9 +121,12 @@ const ContactDialog = ({ onClose, prefill }) => {
 
         {!submitted ? (
           <div className="p-5 sm:p-7 md:p-8">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="w-2 h-2 rounded-full bg-red-400" />
-              <span className="text-[11px] font-semibold tracking-wider uppercase text-zinc-400">Step {step} of 2</span>
+            <div className="flex items-center justify-between gap-2 mb-2 pr-8">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-red-400" />
+                <span className="text-[11px] font-semibold tracking-wider uppercase text-zinc-400">Step {step} of 2</span>
+              </div>
+              <CountrySelector compact={true} />
             </div>
             <h2 className="text-[22px] sm:text-[26px] font-bold text-white tracking-tight">
               {step === 1 ? 'Tell us about your project' : 'How should we reach you?'}

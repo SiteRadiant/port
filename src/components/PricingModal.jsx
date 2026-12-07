@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { X, Check, ArrowRight, Sparkles } from 'lucide-react';
 import { pricingData } from '../mock/mock';
 import { useUI } from '../context/UIContext';
@@ -8,8 +8,7 @@ import CountrySelector from './CountrySelector';
 const PricingModal = ({ serviceId, onClose }) => {
   const data = pricingData[serviceId];
   const { openContact } = useUI();
-  const [includeAddon, setIncludeAddon] = useState(false);
-  const { formatAmount, currentRegion, regionCode, hostingAddon } = useCurrency();
+  const { formatAmount, currentRegion, regionCode } = useCurrency();
 
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
@@ -56,21 +55,6 @@ const PricingModal = ({ serviceId, onClose }) => {
           </p>
         </div>
 
-        <div className="flex justify-center items-center gap-3 sm:gap-4 py-4 sm:py-6 border-b border-white/5 bg-white/[0.02] px-4">
-          <span className={`text-[13px] sm:text-[14px] transition-colors ${!includeAddon ? 'text-white font-bold' : 'text-zinc-500'}`}>Standard Setup</span>
-          
-          <button 
-            onClick={() => setIncludeAddon(!includeAddon)}
-            className={`relative w-12 sm:w-14 h-6 sm:h-7 rounded-full p-1 transition-colors duration-300 ease-in-out ${includeAddon ? 'bg-red-500' : 'bg-zinc-700'}`}
-          >
-            <div className={`w-4 sm:w-5 h-4 sm:h-5 bg-white rounded-full shadow-md transform transition-transform duration-300 ease-in-out ${includeAddon ? 'translate-x-6 sm:translate-x-7' : 'translate-x-0'}`} />
-          </button>
-          
-          <span className={`text-[13px] sm:text-[14px] flex items-center gap-1.5 sm:gap-2 transition-colors ${includeAddon ? 'text-white font-bold' : 'text-zinc-500'}`}>
-            + Managed Hosting <span className="badge-soft ml-1 hidden sm:inline-flex">Recommended</span>
-          </span>
-        </div>
-
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 p-4 sm:p-6 md:p-10">
           {data.plans.map((plan) => {
             const regionalPricing = plan.pricing?.[regionCode];
@@ -78,9 +62,7 @@ const PricingModal = ({ serviceId, onClose }) => {
             const originalPrice = regionalPricing?.original !== undefined ? regionalPricing.original : (regionCode === 'IN' ? plan.original : null);
 
             const hasConfiguredPrice = basePrice !== null && basePrice !== undefined;
-            const displayPrice = hasConfiguredPrice
-              ? (includeAddon && basePrice > 0 ? basePrice + hostingAddon : basePrice)
-              : null;
+            const displayPrice = hasConfiguredPrice ? basePrice : null;
             
             return (
               <div key={plan.name} className={`plan-card ${plan.popular ? 'popular' : ''}`}>
@@ -102,9 +84,6 @@ const PricingModal = ({ serviceId, onClose }) => {
 
               <span className="text-[12px] text-zinc-500">
                 Payment Milestones · {regionCode === 'IN' ? 'exclusive GST' : 'all taxes applicable locally'}
-                {includeAddon && hasConfiguredPrice && basePrice > 0 && (
-                  <span className="block mt-1 text-red-400">Includes {formatAmount(hostingAddon)} Hosting Add-on</span>
-                )}
               </span>
 
               <ul className="mt-6 space-y-3 flex-1">
@@ -135,7 +114,7 @@ const PricingModal = ({ serviceId, onClose }) => {
 
         <div className="px-6 sm:px-10 pb-8 text-center">
           <p className="text-[13px] text-zinc-500">
-            Final pricing is confirmed after a free 30-minute strategy session.{' '}
+            Prices are starting prices. Hosting, domain, third-party subscriptions and advanced integrations are charged separately. Basic on-page SEO only; no ranking guarantees. Enterprise features are subject to scope approval.{' '}
             <button onClick={() => openContact({ service: data.title })} className="text-red-300 hover:text-red-200 underline-offset-2 hover:underline">
               Book a session →
             </button>

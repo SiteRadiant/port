@@ -36,6 +36,21 @@ export async function sendLeadToZohoFlow(payload) {
     if (typeof v === 'string') encoded.append(k, v);
   });
 
+  // 1. First-party /api/lead proxy (never blocked by ad-blockers)
+  try {
+    const res = await fetch('/api/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: encoded.toString(),
+      keepalive: true,
+    });
+    if (res.ok) {
+      return { ok: true, skipped: false, transport: 'first-party-proxy' };
+    }
+  } catch {
+    // Fall back to direct Zoho Flow URL if /api/lead is unavailable (e.g. local dev)
+  }
+
   if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
     const sent = navigator.sendBeacon(ZOHO_FLOW_WEBHOOK_URL, encoded);
     if (sent) {

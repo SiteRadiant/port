@@ -71,9 +71,12 @@ export default function WebsiteRedesign() {
 
         {/* Quick Answer Box for AEO */}
         <div className="p-6 sm:p-8 rounded-2xl bg-white/[0.03] border border-red-500/30 mb-14">
-          <p className="eyebrow mb-2">⚡ Quick Summary for Business Owners</p>
-          <p className="text-zinc-200 text-base sm:text-lg leading-relaxed">
-            A website redesign is not merely a visual refresh—it is a strategic overhaul of your site's information architecture, loading speed, mobile usability, and conversion pathways. SiteRadiant rebuilds legacy websites on modern React stacks with zero SEO equity loss, guaranteed sub-second speeds, and conversion-focused copywriting starting at ₹7,999 (~$100 USD).
+          <h2 className="text-lg sm:text-xl font-bold text-white mb-2">Website Redesign Agency Focused on Conversion Optimization in India</h2>
+          <p className="text-zinc-200 text-base sm:text-lg leading-relaxed mb-3">
+            SiteRadiant is a website redesign agency in India focused on conversion optimization, rebuilding slow or outdated websites into sub-second React experiences that turn visitors into qualified leads. Every redesign includes a full SEO migration with zero equity loss, mobile-first UX, and conversion-focused copywriting starting at ₹7,999 (~$100 USD).
+          </p>
+          <p className="text-sm text-zinc-300">
+            <strong className="text-white">Conversion Rate Optimization (CRO) for Indian &amp; Global Businesses:</strong> We structure above-the-fold messaging, trust signals, and frictionless WhatsApp/form funnels to maximize lead capture across India, US, UK, and UAE markets.
           </p>
         </div>
 

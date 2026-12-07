@@ -7,22 +7,70 @@ import { StructuredData } from '../../components/StructuredData';
 
 export default function WebsiteDevMumbai() {
   const schema = {
-    "name": "Website Development Company in Mumbai",
-    "description": "Premium website development services in Mumbai, Maharashtra. Fast, responsive, and SEO-optimized business websites.",
-    "areaServed": {
-      "@type": "AdministrativeArea",
-      "name": "Mumbai"
-    }
+    "name": "Website Development Services in Mumbai, Navi Mumbai & Thane",
+    "description": "Premium website development services in Mumbai, Navi Mumbai, and Thane, Maharashtra. Fast, responsive, and SEO-optimized business websites.",
+    "areaServed": [
+      { "@type": "City", "name": "Mumbai" },
+      { "@type": "City", "name": "Navi Mumbai" },
+      { "@type": "City", "name": "Thane" },
+      { "@type": "Country", "name": "India" },
+      { "@type": "Country", "name": "United States" },
+      { "@type": "Country", "name": "United Kingdom" },
+      { "@type": "Country", "name": "United Arab Emirates" },
+      { "@type": "Country", "name": "Singapore" },
+      { "@type": "Country", "name": "Canada" },
+      { "@type": "Country", "name": "Australia" }
+    ]
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which areas in Mumbai and internationally do you serve?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "SiteRadiant is based in Mumbai and serves businesses across Mumbai, Navi Mumbai (Vashi, Belapur, Kharghar), and Thane, as well as international clients in the US, UK, UAE, Singapore, Canada, and Australia."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much do website development services in Mumbai cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Custom business websites and high-converting landing pages start at ₹7,999, with timelines typically ranging from 2 to 4 weeks depending on scope and integrations."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why choose a website development company in Mumbai & Navi Mumbai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Choosing a local website development company in Mumbai & Navi Mumbai gives you direct collaboration, faster turnaround, and local market SEO expertise. SiteRadiant works closely with businesses across Kalwa, Thane, Navi Mumbai (Vashi, Belapur, Kharghar), and Mumbai neighborhoods (Andheri, BKC, South Mumbai) to build high-converting websites."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you build SEO-friendly websites for local Mumbai businesses?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every website is engineered with clean React architecture, fast Core Web Vitals, mobile-first UX, and local schema markup to rank for Mumbai, Navi Mumbai, and Thane searches."
+        }
+      }
+    ]
   };
 
   return (
     <div className="min-h-screen bg-[#0a0a0b] text-white">
       <SEO 
-        title="Website Development Company in Mumbai | SiteRadiant" 
+        title="Website Development Agency & Services in Mumbai | SiteRadiant" 
         description="SiteRadiant is a leading website development company in Mumbai, India. We build high-performance business websites, e-commerce stores, and custom software." 
         path="/website-development-mumbai" 
       />
       <StructuredData type="Service" data={schema} />
+      <StructuredData type="FAQ" data={faqSchema} />
       <Navbar />
       
       <main className="pt-32 pb-16 max-w-4xl mx-auto px-6">
@@ -35,10 +83,10 @@ export default function WebsiteDevMumbai() {
         </div>
 
         <section className="mb-16">
-          <h2 className="text-3xl font-bold mb-6">Serving the Financial Capital of India</h2>
+          <h2 className="text-3xl font-bold mb-6">Website Development Services in Mumbai & Worldwide</h2>
           <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
             <p className="text-zinc-300 leading-relaxed text-lg">
-              Mumbai’s competitive business ecosystem demands a fast, robust, and highly-visible digital presence. As a specialist web development agency, we make sure Mumbai businesses do not lose valuable leads to slow page load speeds or poor mobile layout rendering. We design and build with semantic structures that maximize search engine rankings and position you as the premium service provider in your industry.
+              Mumbai’s competitive business ecosystem demands a fast, robust, and highly-visible digital presence. Whether you are searching for website development near you in South Mumbai, BKC, Andheri, Navi Mumbai (Vashi, Belapur, Kharghar), and Thane—or partnering with us from the US, UK, UAE, Singapore, Canada, or Australia—we make sure your business does not lose valuable leads to slow page load speeds or poor mobile layout rendering. We design and build with semantic structures that maximize local and international search engine rankings.
             </p>
           </div>
         </section>
@@ -91,6 +139,18 @@ export default function WebsiteDevMumbai() {
               <h3 className="text-xl font-bold mb-2 text-white">Agile Sprints & Demos</h3>
               <p className="text-zinc-400">We work in scheduled iterations, providing staging links so you can view design progress and provide immediate inputs.</p>
             </div>
+          </div>
+        </section>
+
+        <section className="mb-16">
+          <h2 className="text-3xl font-bold mb-6">Frequently Asked Questions</h2>
+          <div className="space-y-4">
+            {faqSchema.mainEntity.map((faq, idx) => (
+              <div key={idx} className="bg-white/5 border border-white/10 rounded-xl p-6">
+                <h3 className="text-lg font-bold text-white mb-2">{faq.name}</h3>
+                <p className="text-zinc-400 text-sm leading-relaxed">{faq.acceptedAnswer.text}</p>
+              </div>
+            ))}
           </div>
         </section>
       </main>

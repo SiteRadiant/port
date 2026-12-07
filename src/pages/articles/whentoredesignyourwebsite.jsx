@@ -44,9 +44,9 @@ export default function WhenToRedesignYourWebsite() {
 
         {/* Quick Answer for AEO */}
         <div className="p-6 sm:p-8 rounded-2xl bg-white/[0.03] border border-red-500/30 mb-12">
-          <p className="eyebrow mb-2">⚡ The Quick Decision Rule</p>
+          <h2 className="text-lg sm:text-xl font-bold text-white mb-2">When is it time to redesign your website?</h2>
           <p className="text-zinc-200 text-base sm:text-lg leading-relaxed">
-            A business should redesign its website when: <strong>(1)</strong> mobile bounce rates exceed 60%, <strong>(2)</strong> page speed fails Google Core Web Vitals on mobile devices, <strong>(3)</strong> company positioning or pricing has outgrown the old layout, or <strong>(4)</strong> the underlying CMS is bogged down by plugin vulnerabilities. If your site generates traffic but zero enquiries, an architectural redesign delivers immediate ROI.
+            It is time to redesign your website when mobile bounce rates exceed 60%, page speed fails Google Core Web Vitals, your business positioning has outgrown the current layout, or your CMS is slowed down by plugin vulnerabilities. If your site already gets traffic but generates few or no enquiries, a conversion-focused redesign delivers immediate ROI.
           </p>
         </div>
 

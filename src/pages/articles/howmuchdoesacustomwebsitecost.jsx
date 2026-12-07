@@ -53,6 +53,45 @@ export default function HowMuchDoesACustomWebsiteCost() {
         {/* Pricing Tiers Table */}
         <article className="space-y-10 text-zinc-300 leading-relaxed">
           <section>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">Custom Website Development Cost in India (2026 Breakdown)</h2>
+            <div className="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02] mb-6">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-white/10 text-zinc-400">
+                  <tr>
+                    <th className="p-4 font-semibold">Project Type</th>
+                    <th className="p-4 font-semibold">Typical INR Cost</th>
+                    <th className="p-4 font-semibold">Timeline</th>
+                    <th className="p-4 font-semibold">Best For</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/10 text-zinc-300">
+                  <tr>
+                    <td className="p-4 font-semibold text-white">Basic Business Site</td>
+                    <td className="p-4 text-red-400 font-bold">₹7,999 – ₹14,999</td>
+                    <td className="p-4">2 weeks</td>
+                    <td className="p-4">Service businesses, local agencies, B2B firms</td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-semibold text-white">Custom Next.js Web App</td>
+                    <td className="p-4 text-red-400 font-bold">₹15,999 – ₹35,000+</td>
+                    <td className="p-4">3–5 weeks</td>
+                    <td className="p-4">SaaS, portals, custom workflows &amp; APIs</td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-semibold text-white">Custom E-Commerce</td>
+                    <td className="p-4 text-red-400 font-bold">₹19,999 – ₹45,000+</td>
+                    <td className="p-4">3–6 weeks</td>
+                    <td className="p-4">D2C brands, multi-currency stores, Razorpay/Stripe</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <Link to="/custom-website-development" className="inline-flex items-center gap-2 text-sm font-semibold text-red-400 hover:text-red-300 transition">
+              Explore our Custom Website Development Services <ArrowRight size={15} />
+            </Link>
+          </section>
+
+          <section>
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-6">Cost Breakdown by Project Tier</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10">
